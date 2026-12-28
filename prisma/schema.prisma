@@ -21,3 +21,21 @@ model User {
   updatedAt         DateTime    @updatedAt
 }
 
+model SkillTrack {
+  id                String    @id @default(cuid())
+  name              String    @unique
+  competencies      Competency[]
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+}
+
+model Competency {
+  id           String     @id @default(cuid())
+  name         String
+  skillTrackId String
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  skillTrack   SkillTrack @relation(fields: [skillTrackId], references: [id])
+
+  @@unique([skillTrackId, name])
+}

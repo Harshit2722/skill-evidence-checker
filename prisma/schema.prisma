@@ -79,6 +79,17 @@ model GitHubConnection {
   accessToken  String
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+  repositories Repository[]
 
   user User @relation(fields: [userId], references: [id])
+}
+
+model Repository {
+  id                 String   @id @default(cuid())
+  githubConnectionId String
+  name               String
+  url                String
+  createdAt          DateTime @default(now())
+
+  githubConnection GitHubConnection @relation(fields: [githubConnectionId], references: [id])
 }

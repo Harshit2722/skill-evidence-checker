@@ -11,3 +11,116 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+enum AssessmentStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+model User {
+  id                String      @id @default(cuid())
+  name              String 
+  email             String      @unique
+  passwordHash      String 
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+  assessments       Assessment[]
+  githubConnection GitHubConnection?
+}
+
+model SkillTrack {
+  id                String    @id @default(cuid())
+  name              String    @unique
+  competencies      Competency[]
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  assessments       Assessment[]
+}
+
+model Competency {
+  id           String     @id @default(cuid())
+  name         String
+  skillTrackId String
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  skillTrack   SkillTrack @relation(fields: [skillTrackId], references: [id])
+  assessments AssessmentCompetency[]
+
+  @@unique([skillTrackId, name])
+}
+
+model Assessment {
+  id           String      @id @default(cuid())
+  userId       String
+  skillTrackId String
+  status       AssessmentStatus @default(NOT_STARTED)
+  startedAt    DateTime?
+  completedAt  DateTime?
+  user         User        @relation(fields: [userId], references: [id])
+  skillTrack   SkillTrack  @relation(fields: [skillTrackId], references: [id])
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  competencies AssessmentCompetency[]
+  responses    AssessmentResponse[]
+  report       SkillReport?
+}
+
+model AssessmentResponse {
+  id           String   @id @default(cuid())
+  assessmentId String
+  question     String
+  answer       String
+  createdAt    DateTime @default(now())
+
+  assessment Assessment @relation(fields: [assessmentId], references: [id])
+}
+
+model AssessmentCompetency {
+  id              String      @id @default(cuid())
+  assessmentId    String
+  competencyId    String
+
+  assessment      Assessment  @relation(fields: [assessmentId], references: [id])
+  competency      Competency  @relation(fields: [competencyId], references: [id])
+
+  createdAt       DateTime    @default(now())
+
+  @@unique([assessmentId, competencyId])
+}
+
+model SkillReport {
+  id           String   @id @default(cuid())
+  assessmentId String   @unique
+  overallScore Float?
+  summary      String?
+  findings     Json?
+  createdAt    DateTime @default(now())
+
+  assessment Assessment @relation(fields: [assessmentId], references: [id])
+}
+
+model GitHubConnection {
+  id           String   @id @default(cuid())
+  userId       String   @unique
+  githubUserId String   @unique
+  username     String
+  accessToken  String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  repositories Repository[]
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+model Repository {
+  id                 String   @id @default(cuid())
+  githubRepoId       String   @unique
+  githubConnectionId String
+  name               String
+  url                String
+  createdAt          DateTime @default(now())
+
+  githubConnection GitHubConnection @relation(fields: [githubConnectionId], references: [id])
+}

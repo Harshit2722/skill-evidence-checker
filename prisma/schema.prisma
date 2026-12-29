@@ -57,6 +57,7 @@ model Assessment {
   updatedAt    DateTime    @updatedAt
   competencies AssessmentCompetency[]
   responses    AssessmentResponse[]
+  report       SkillReport?
 }
 
 model AssessmentResponse {
@@ -80,6 +81,17 @@ model AssessmentCompetency {
   createdAt       DateTime    @default(now())
 
   @@unique([assessmentId, competencyId])
+}
+
+model SkillReport {
+  id           String   @id @default(cuid())
+  assessmentId String   @unique
+  overallScore Float?
+  summary      String?
+  findings     Json?
+  createdAt    DateTime @default(now())
+
+  assessment Assessment @relation(fields: [assessmentId], references: [id])
 }
 
 model GitHubConnection {

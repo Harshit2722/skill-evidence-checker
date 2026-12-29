@@ -20,6 +20,7 @@ model User {
   createdAt         DateTime    @default(now())
   updatedAt         DateTime    @updatedAt
   assessments       Assessment[]
+  githubConnection GitHubConnection?
 }
 
 model SkillTrack {
@@ -68,4 +69,16 @@ model AssessmentCompetency {
   createdAt       DateTime    @default(now())
 
   @@unique([assessmentId, competencyId])
+}
+
+model GitHubConnection {
+  id           String   @id @default(cuid())
+  userId       String   @unique
+  githubUserId String   @unique
+  username     String
+  accessToken  String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id])
 }

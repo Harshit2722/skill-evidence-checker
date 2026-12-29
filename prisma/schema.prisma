@@ -12,6 +12,13 @@ datasource db {
   provider = "postgresql"
 }
 
+enum AssessmentStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
 model User {
   id                String      @id @default(cuid())
   name              String 
@@ -48,7 +55,7 @@ model Assessment {
   id           String      @id @default(cuid())
   userId       String
   skillTrackId String
-  status       String      @default("NOT_STARTED")
+  status       AssessmentStatus @default(NOT_STARTED)
   startedAt    DateTime?
   completedAt  DateTime?
   user         User        @relation(fields: [userId], references: [id])
@@ -109,6 +116,7 @@ model GitHubConnection {
 
 model Repository {
   id                 String   @id @default(cuid())
+  githubRepoId       String   @unique
   githubConnectionId String
   name               String
   url                String

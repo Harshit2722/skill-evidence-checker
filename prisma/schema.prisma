@@ -16,9 +16,10 @@ model User {
   id                String      @id @default(cuid())
   name              String 
   email             String      @unique
-  passwordHash     String 
+  passwordHash      String 
   createdAt         DateTime    @default(now())
   updatedAt         DateTime    @updatedAt
+  assessments       Assessment[]
 }
 
 model SkillTrack {
@@ -27,6 +28,7 @@ model SkillTrack {
   competencies      Competency[]
   createdAt         DateTime  @default(now())
   updatedAt         DateTime  @updatedAt
+  assessments       Assessment[]
 }
 
 model Competency {
@@ -38,4 +40,17 @@ model Competency {
   skillTrack   SkillTrack @relation(fields: [skillTrackId], references: [id])
 
   @@unique([skillTrackId, name])
+}
+
+model Assessment {
+  id           String      @id @default(cuid())
+  userId       String
+  skillTrackId String
+  status       String      @default("NOT_STARTED")
+  startedAt    DateTime?
+  completedAt  DateTime?
+  user         User        @relation(fields: [userId], references: [id])
+  skillTrack   SkillTrack  @relation(fields: [skillTrackId], references: [id])
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
 }

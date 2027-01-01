@@ -138,6 +138,7 @@ export default function RegisterForm() {
     }
     catch(err){
         setServerError("Something went wrong. Please try again.");
+        console.error("Error during registration:", err);
     }
     finally{
         setIsSubmitting(false);
@@ -190,7 +191,7 @@ export default function RegisterForm() {
         disabled={isSubmitting}
         className="mt-1 text-sm shadow-xl shadow-amber-500/5"
       >
-        Create account →
+        {isSubmitting ? "Creating account..." : "Create account →"}
       </Button>
     </form>
   );

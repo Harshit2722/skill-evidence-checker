@@ -24,3 +24,47 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+@keyframes auth-background-pan {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1.12) translate3d(-1%, 1%, 0);
+  }
+}
+
+@keyframes auth-layer-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, -3%, 0) scale(1.08);
+  }
+}
+
+.auth-bg-pan {
+  animation: auth-background-pan 30s ease-in-out infinite alternate;
+}
+
+.auth-layer-one {
+  animation: auth-layer-float 22s ease-in-out infinite;
+}
+
+.auth-layer-two {
+  animation: auth-layer-float 28s ease-in-out infinite reverse;
+}
+
+.auth-noise {
+  opacity: 0.12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-bg-pan,
+  .auth-layer-one,
+  .auth-layer-two {
+    animation: none;
+  }
+}

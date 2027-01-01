@@ -4,7 +4,16 @@ import AuthBackground from "@/components/shared/AuthBackground";
 import AuthCard from "@/components/auth/AuthCard";
 import LoginForm from "@/components/auth/loginForm";
 
-export default function LoginPage() {
+import { auth } from "@/auth";
+import { redirect } from "next/navigation";
+
+export default async function LoginPage() {
+  const session = await auth();
+
+  if (session?.user) {
+    redirect("/dashboard");
+  }
+
   return (
     <AuthBackground>
       <AuthCard
